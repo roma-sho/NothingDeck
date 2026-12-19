@@ -81,6 +81,26 @@ The source is checked out at `/root/DroidDeck` once the Agent tab's build tools 
 - Commits and pull requests you make are the user's own: no co-author line, AI credit or
   generated-by note.
 
+## NothingDeck
+
+This app is NothingDeck, a DroidDeck fork for one phone: Nothing Phone (1) (A063, Spacewar),
+Snapdragon 778G+, Adreno 642L, package `com.nothingdeck.launcher`. Fork: `roma-sho/NothingDeck`,
+branch `nothingdeck`: use it wherever these notes say `origin/main`.
+
+- The user is not a programmer. Answer in their language, in plain words, with the result first.
+- The first goal is a playable System Shock remake (Steam app 482400, Unreal Engine 4, DX11 only),
+  aiming for a steady 30 fps at 720p or below. Then touch controls for it.
+- Work from logs, not guesses. After a failed launch read `session.log`, `steam-482400.log`,
+  `graphics-report.txt`, `clocks.log` and `memory-pressure.log` in the session's log folder, then the
+  game's own log under `compatdata/482400/pfx/drive_c/users/steamuser/AppData/Local/*/Saved/Logs`.
+  If there is no `steam-482400.log`, turn on game debug logs and launch once more.
+- Read the cause before changing anything: `VK_ERROR_DEVICE_LOST` or a kgsl hang means the GPU or its
+  driver, other `VK_ERROR_*` at start means the Turnip or DXVK version, memory pressure means RAM.
+- Change one thing at a time (Turnip build, then Proton, then DXVK), restart the session, and note the
+  fps, temperature and result of each try so the list is not repeated.
+- The phone starts with the GPU clock held, games on the A78 cores, and a 30 fps limit for 482400.
+  If it overheats, turn off the held clock first.
+
 ## This file
 
 DroidDeck writes this block into your global instructions (`~/.claude/CLAUDE.md`,

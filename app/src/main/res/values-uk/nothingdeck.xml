@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="nd_report_button">Звіт</string>
+    <string name="nd_report_title">Що сталося</string>
+    <string name="nd_report_share">Поділитися логами</string>
+    <string name="nd_verdict_gpu">Відеочип перестав відповідати. Спробуйте інший драйвер Turnip.</string>
+    <string name="nd_verdict_memory">Не вистачило пам’яті. Закрийте інші програми й зменште роздільність.</string>
+    <string name="nd_verdict_driver">Відеодрайвер не зміг запустити гру. Спробуйте інший драйвер або версію DXVK.</string>
+    <string name="nd_verdict_game">Впала сама гра. Подробиці в її лозі.</string>
+    <string name="nd_verdict_unknown">Явної причини в логах немає. Увімкніть Game debug logs, запустіть гру ще раз і повторіть звіт.</string>
+</resources>

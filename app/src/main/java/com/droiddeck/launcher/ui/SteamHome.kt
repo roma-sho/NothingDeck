@@ -205,16 +205,22 @@ internal fun SteamHome(s: FrontEndState, a: FrontEndActions, modifier: Modifier)
                 else if (!settling && s.integration.suggested && signedIn && !limitBlocks)
                     IntegrationSuggestion(s.integration, { a.onSteamIntegration(null) }, a.onDismissIntegration)
             }
+            val report: @Composable () -> Unit = {
+                SecondaryButton(stringResource(R.string.nd_report_button), compact = true, modifier = Modifier.testTag("report-problem"),
+                    progress = com.droiddeck.launcher.session.SessionLogShare.progress, onClick = a.onReportProblem)
+            }
             if (narrow) Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 mark()
                 runtimeStatus()
+                report()
             } else Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 mark()
                 runtimeStatus()
+                report()
             }
         },
         button = { click ->

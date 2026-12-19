@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="nd_report_button">Report</string>
+    <string name="nd_report_title">What happened</string>
+    <string name="nd_report_share">Share logs</string>
+    <string name="nd_verdict_gpu">The graphics chip stopped responding. Try another Turnip driver.</string>
+    <string name="nd_verdict_memory">Out of memory. Close other apps and lower the resolution.</string>
+    <string name="nd_verdict_driver">The graphics driver did not start the game. Try another driver or DXVK version.</string>
+    <string name="nd_verdict_game">The game itself crashed. The details are in its log.</string>
+    <string name="nd_verdict_unknown">No clear reason in the logs. Turn on Game debug logs, run the game once more and report again.</string>
+</resources>

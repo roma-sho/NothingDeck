@@ -998,11 +998,13 @@ internal object EnhancedSessionLogShare {
         "frame-trace.log", "process-trace.log", "game-lifecycle.log", "launches.log", "tools.tsv", "wanted.tsv", "prefixes.json",
         "battlenet.log", "spawned.log", "flatpak-install.log", "cef_log.txt", "cef_log.previous.txt", "droiddeck-bionic.log",
         "console_log.txt", "webhelper_js.txt", "controller_support.txt", "systemperfmanager.txt",
-        "rpcs3", "RPCS3.log", "upscaler.log",
+        "rpcs3", "RPCS3.log", "upscaler.log", "ue4", NothingReport.FILE,
+        "clocks.log", "memory-pressure.log", GraphicsReport.FILE,
     )
     private val KNOWN_COMPONENT_PATTERNS = listOf(
         Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2,}-[a-z0-9-]{1,24}"),
         Regex("steam-[0-9]+\\.(?:log|txt)"),
+        Regex("ue4-(?:[0-9]+-[0-9]|crash-[0-9]+)\\.(?:log|txt)"),
         Regex("library[0-9]+(?:--?[0-9]{1,10})?"),
         Regex("(?:battle\\.net-[0-9]+|battle\\.net-setup-[0-9]+|Agent-[0-9]+)\\.log"),
         Regex("(?:Agent\\.[0-9]+|bna_[0-9]+)"),
@@ -1015,7 +1017,7 @@ internal object EnhancedSessionLogShare {
     private val SAFE_SUFFIX = Regex("\\.[A-Za-z0-9]{1,8}$")
     private val CRITICAL_SESSION_FILES = listOf(
         "session.log", "app.log", "wayland.log", "audio.log", "device.txt", "network.txt",
-        "events.jsonl", "memory.csv", "capture.json", "crash.log",
+        "events.jsonl", "memory.csv", "capture.json", "crash.log", NothingReport.FILE,
     )
     private const val RECENT_MILLIS = 7L * 24 * 60 * 60 * 1000
     private const val STORE_LOG_SCAN = 512

@@ -1816,6 +1816,7 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
                                 }
                             }
                         },
+                        onReportProblem = { reportProblem() },
                         onShareSessionLog = { folder ->
                             SessionLogShare.prepare(this, { folder }) { zip ->
                                 if (zip == null) android.widget.Toast.makeText(this, R.string.main_no_logs_yet, android.widget.Toast.LENGTH_LONG).show()
@@ -3605,6 +3606,28 @@ class FrontEndActivity : ComponentActivity(), com.droiddeck.launcher.ui.AgentPet
         cursorComposite = SessionPrefs.cursorComposite(this)
         guestHostname = SessionPrefs.guestHostname(this)
         refreshPhantomStatus()
+    }
+
+    private fun reportProblem() {
+        val folder = SessionLogShare.latest(this)
+        if (folder == null) {
+            android.widget.Toast.makeText(this, R.string.main_no_logs_yet, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
+        var finding = com.droiddeck.launcher.session.CrashVerdict.Finding(com.droiddeck.launcher.session.CrashVerdict.UNKNOWN)
+        SessionLogShare.prepare(this, { folder.also { finding = com.droiddeck.launcher.session.NothingReport.addTo(this, it) } }) { zip ->
+            if (zip == null) {
+                android.widget.Toast.makeText(this, R.string.main_no_logs_yet, android.widget.Toast.LENGTH_LONG).show()
+            } else if (!isFinishing && !isDestroyed) {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.nd_report_title)
+                    .setMessage(getString(com.droiddeck.launcher.session.NothingReport.message(finding.verdict)) +
+                        if (finding.line.isEmpty()) "" else "\n\n" + finding.line)
+                    .setPositiveButton(R.string.nd_report_share) { _, _ -> startActivity(SessionLogShare.shareIntent(this, zip)) }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
     }
 
     private fun gameDebugLogsNeedsRestart(): Boolean =

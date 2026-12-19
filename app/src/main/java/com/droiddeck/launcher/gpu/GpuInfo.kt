@@ -177,6 +177,7 @@ data class GpuInfo(
             "SM7150-AB" to 618, "SDM730" to 618, "SDM730G" to 618,
             "SM7225" to 619, "SM6375" to 619,
             "SM7250" to 620, "SM7250-AB" to 620,
+            "SM7325" to 642, "SM7325-AE" to 642,
             "SM8150" to 640, "SM8150-AC" to 640,
             "SM8250" to 650, "SM8250-AC" to 650,
             "SM8350" to 660,

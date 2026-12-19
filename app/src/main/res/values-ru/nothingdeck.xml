@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="nd_report_button">Отчёт</string>
+    <string name="nd_report_title">Что случилось</string>
+    <string name="nd_report_share">Поделиться логами</string>
+    <string name="nd_verdict_gpu">Видеочип перестал отвечать. Попробуйте другой драйвер Turnip.</string>
+    <string name="nd_verdict_memory">Не хватило памяти. Закройте другие программы и уменьшите разрешение.</string>
+    <string name="nd_verdict_driver">Видеодрайвер не смог запустить игру. Попробуйте другой драйвер или версию DXVK.</string>
+    <string name="nd_verdict_game">Упала сама игра. Подробности в её логе.</string>
+    <string name="nd_verdict_unknown">Явной причины в логах нет. Включите Game debug logs, запустите игру ещё раз и повторите отчёт.</string>
+</resources>

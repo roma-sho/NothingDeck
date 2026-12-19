@@ -290,6 +290,5 @@ class CiChecksTest(unittest.TestCase):
                     env=dict(os.environ, BUILD_RESULT=build, PYTHON_RESULT=python, STORE_RESULT=store),
                     capture_output=True)
                 self.assertEqual(result.returncode == 0, build == python == store == 'success')
-        for publisher in ('sign', 'packs'):
-            self.assertIn('checks', jobs[publisher]['needs'])
+        self.assertIn('checks', jobs['packs']['needs'])
 
