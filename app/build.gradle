@@ -142,7 +142,7 @@ android {
         .asText.get().readLines().find { it.startsWith('CI_ANDROID_NDK_VERSION=') }.split('=', 2)[1].trim()
 
     defaultConfig {
-        applicationId "com.droiddeck.launcher"
+        applicationId "com.nothingdeck.launcher"
         minSdkVersion 26
         targetSdkVersion 34
         versionCode 22
@@ -342,14 +342,13 @@ def stageGogNotices = tasks.register('stageGogNotices', Copy) {
 android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('gogNotices'))
 tasks.named('preBuild').configure { dependsOn(stageGogNotices) }
 
-if (!ciBuild) {
-    def stageLocalPacks = tasks.register('stageLocalPacks', Sync) {
-        from(layout.buildDirectory.dir('packs')) { include '*.tar.zst' }
-        into(layout.buildDirectory.dir('localPackAssets/packs'))
-    }
-    android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('localPackAssets'))
-    tasks.named('preBuild').configure { dependsOn(stageLocalPacks) }
+// The app otherwise downloads packs by digest from DroidDeck-Components, which never holds this fork's builds.
+def stageLocalPacks = tasks.register('stageLocalPacks', Sync) {
+    from(layout.buildDirectory.dir('packs')) { include '*.tar.zst' }
+    into(layout.buildDirectory.dir('localPackAssets/packs'))
 }
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('localPackAssets'))
+tasks.named('preBuild').configure { dependsOn(stageLocalPacks) }
 
 def verifyRuntimeInputs = tasks.register('verifyRuntimeInputs', Exec) {
     mustRunAfter(stageSessionScripts, stageRuntimeAssets)

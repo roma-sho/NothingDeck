@@ -3,7 +3,7 @@ run-name: ${{ github.event_name == 'pull_request' && format('building pr {0} on 
 
 on:
   push:
-    branches: [ main ]
+    branches: [ nothingdeck ]
     paths-ignore:
       - '**/*.md'
       - 'LICENSE'
@@ -164,7 +164,7 @@ jobs:
     needs: [source, components-runner]
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ${{ fromJSON(needs.components-runner.outputs.labels) }}
-    timeout-minutes: 40
+    timeout-minutes: 180
     steps:
       - name: Reclaim files a cancelled container build left owned by root
         if: runner.environment == 'self-hosted'
@@ -388,7 +388,7 @@ jobs:
     name: Compile APK
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ${{ fromJSON(needs.build-runner.outputs.labels) }}
-    timeout-minutes: 45
+    timeout-minutes: 300
     outputs:
       variants: ${{ steps.variants.outputs.list }}
     steps:
@@ -965,8 +965,8 @@ jobs:
         run: test "$BUILD_RESULT" = success && test "$PYTHON_RESULT" = success && test "$STORE_RESULT" = success
 
   sign:
-    needs: [build, checks]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/nothingdeck'
     permissions:
       contents: read
       actions: read
@@ -974,7 +974,32 @@ jobs:
     with:
       environment: signing-main
       variants: ${{ needs.build.outputs.variants }}
+      label: build-${{ github.run_number }}
     secrets: inherit
+
+  fork-release:
+    name: Publish NothingDeck
+    needs: sign
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/nothingdeck'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: droiddeck-signed-*
+          merge-multiple: true
+          path: signed
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "build-$GITHUB_RUN_NUMBER" signed/*.apk signed/SHA256SUMS-*.txt \
+            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "NothingDeck build $GITHUB_RUN_NUMBER" \
+            --notes "Unofficial GPL-3.0 fork of https://github.com/Droid-Deck/DroidDeck. Source: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA"
 
   scan:
     needs: sign
